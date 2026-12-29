@@ -1,0 +1,42 @@
+.print {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+.ask label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+.page {
+  padding: 1.2rem;
+  background: var(--paper);
+  max-width: 72rem;
+  min-width: 0;
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  .ask {
+    display: none;
+  }
+  .print {
+    display: block;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+    background: none;
+    break-after: page;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

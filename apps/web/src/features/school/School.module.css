@@ -1,0 +1,95 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  padding: 0.6rem clamp(0.8rem, 2.5vw, 2rem);
+  background: var(--frame);
+  color: #fff;
+}
+.back {
+  padding: 0.6rem 0;
+}
+.head .name {
+  flex: 1 1 12rem;
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+  font: 800 1.45rem / 1.1 var(--narrow);
+}
+.head .name:hover {
+  border-color: #7f8f8b;
+}
+.head .name:focus {
+  background: var(--paper);
+  color: var(--ink);
+}
+.head :focus-visible {
+  outline-color: #ffd34d;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tabs a {
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.25rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.tabs a:hover {
+  background: #3a4a48;
+}
+.tabs a[aria-current] {
+  background: var(--card-1);
+  color: var(--ink);
+}
+@media (max-width: 40rem) {
+  .tabs {
+    order: 3;
+    margin: 0 -0.4rem;
+  }
+  .tabs a {
+    padding: 0.6rem 0.65rem;
+  }
+  .head .name {
+    flex-basis: 8rem;
+  }
+}
+.undo {
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border: 1.5px solid #9fb0ac;
+  border-radius: 0.25rem;
+  background: transparent;
+  font-weight: 650;
+  cursor: pointer;
+}
+.undo:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.main {
+  padding: clamp(0.9rem, 2.5vw, 2rem);
+}
+.alert {
+  margin-bottom: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--swap-pale);
+  border-left: 0.4rem solid var(--magnet);
+}
+.none {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 3rem clamp(1.2rem, 6vw, 5rem);
+}
+@media print {
+  .head,
+  .alert {
+    display: none;
+  }
+  .main {
+    padding: 0;
+  }
+}

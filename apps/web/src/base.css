@@ -1,0 +1,137 @@
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/sofia-sans-condensed";
+
+:root {
+  /* A steel board on the wall of a school office, with rows of coloured cards in it. */
+  --wall: #e9ece8;
+  --steel: #cfd7d4;
+  --steel-deep: #b3bfbb;
+  --frame: #24302f;
+  --paper: #fffefb;
+  --ink: #18211f;
+  --ink-soft: #4d5a57;
+  --magnet: #b3261e;
+  --magnet-deep: #8c1b15;
+  --good: #1d6b3c;
+  --good-pale: #d9f0dd;
+  --swap: #7a4a00;
+  --swap-pale: #ffedc2;
+  /* Colours in which such cards are sold. All of them carry black print. */
+  --card-1: #f6c945;
+  --card-2: #9fd0e6;
+  --card-3: #f2a08d;
+  --card-4: #a9d6a5;
+  --card-5: #d3bfe8;
+  --card-6: #f7b26a;
+  --card-7: #f4b6cd;
+  --card-8: #c9dc74;
+  --card-9: #93d3cb;
+  --card-10: #d9c7a6;
+  --text: "Sofia Sans Variable", system-ui, sans-serif;
+  --narrow: "Sofia Sans Condensed Variable", "Arial Narrow", sans-serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--wall);
+  font: 1.0625rem / 1.45 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1 {
+  font: 850 clamp(2.6rem, 7.5vw, 5.4rem) / 0.92 var(--narrow);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 {
+  font: 800 1.65rem / 1.1 var(--narrow);
+}
+h3 {
+  font: 750 1.2rem / 1.2 var(--narrow);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.45rem 1.25rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--magnet);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--magnet-deep);
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.quiet {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.button.quiet:hover {
+  background: #e4ebe8;
+}
+select,
+input:not([type="file"], [type="checkbox"]),
+textarea {
+  min-height: 2.9rem;
+  padding: 0.45rem 0.7rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 0.25rem;
+  background: var(--paper);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+label:has(input:focus-visible) {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+@media print {
+  body {
+    background: #fff;
+  }
+}

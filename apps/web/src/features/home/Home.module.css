@@ -1,0 +1,101 @@
+.home {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 4vw, 3.5rem);
+  display: grid;
+  gap: 3rem;
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+.text {
+  display: grid;
+  gap: 1.3rem;
+  font-size: 1.18rem;
+}
+.text p {
+  max-width: 34rem;
+}
+.name {
+  font: 750 1.15rem / 1 var(--narrow);
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.board {
+  display: grid;
+  grid-template: repeat(3, 6.6rem) / repeat(4, 1fr);
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 0.7rem solid var(--frame);
+  border-radius: 0.5rem;
+  background:
+    repeating-linear-gradient(
+      transparent 0 6.1rem,
+      var(--steel-deep) 6.1rem 6.6rem,
+      transparent 6.6rem 7.2rem
+    )
+    0 1rem,
+    var(--steel);
+}
+.board span {
+  padding: 0.35rem 0.45rem;
+  font: 750 clamp(0.85rem, 1.3vw, 1.1rem) / 1.1 var(--narrow);
+  overflow: hidden;
+  /* A card with a wide head and a narrow body, that hangs in a slot. */
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 93% 38%, 93% 100%, 7% 100%, 7% 38%, 0 38%);
+}
+.schools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+.schools a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper);
+  border-left: 0.5rem solid var(--card-1);
+  text-decoration: none;
+}
+.schools li:nth-child(3n + 2) a {
+  border-color: var(--card-2);
+}
+.schools li:nth-child(3n) a {
+  border-color: var(--card-3);
+}
+.schools a:hover {
+  background: #fff;
+  text-decoration: underline;
+}
+.schools span {
+  color: var(--ink-soft);
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  align-items: center;
+}
+.file {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  padding: 0.4rem 0;
+}
+@media (max-width: 52rem) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board {
+    grid-template-rows: repeat(3, 4.6rem);
+    background: var(--steel);
+  }
+}
