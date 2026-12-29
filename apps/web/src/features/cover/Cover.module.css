@@ -1,0 +1,57 @@
+.cover {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 62rem;
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.ask label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+.plan {
+  display: grid;
+  gap: 0.9rem;
+}
+.plan li {
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  border-left: 0.5rem solid var(--card-1);
+}
+.plan fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.plan label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.6rem;
+  cursor: pointer;
+}
+.plan input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  accent-color: var(--magnet);
+}
+.send {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.send pre {
+  margin: 0;
+  max-width: 100%;
+  font: inherit;
+  white-space: pre-wrap;
+}
