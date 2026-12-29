@@ -1,0 +1,310 @@
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.who select {
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 700;
+}
+.work {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.work progress {
+  width: 9rem;
+  accent-color: var(--magnet);
+}
+.problems {
+  padding: 0.8rem 1rem;
+  background: var(--swap-pale);
+  border-left: 0.4rem solid var(--magnet);
+}
+.problems li {
+  margin-top: 0.25rem;
+}
+.changed {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper);
+  border-left: 0.4rem solid var(--swap);
+}
+.hand {
+  position: sticky;
+  z-index: 3;
+  top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  background: var(--frame);
+  color: #fff;
+  border-radius: 0.25rem;
+}
+.hand p {
+  flex: 1 1 16rem;
+}
+.hand button {
+  min-height: 2.6rem;
+  padding: 0 0.9rem;
+  border: 1.5px solid #9fb0ac;
+  border-radius: 0.25rem;
+  background: transparent;
+  font-weight: 650;
+  cursor: pointer;
+}
+.hand button:hover {
+  background: #3a4a48;
+}
+.hand :focus-visible {
+  outline-color: #ffd34d;
+}
+.frame {
+  border: 0.55rem solid var(--frame);
+  border-radius: 0.4rem;
+  background: var(--steel);
+}
+.scroll {
+  overflow-x: auto;
+}
+.grid,
+.all {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.4rem;
+}
+.grid {
+  min-width: 42rem;
+  table-layout: fixed;
+}
+.grid thead td {
+  width: 2rem;
+}
+.grid th {
+  font: 750 1.1rem / 1.3 var(--narrow);
+}
+.grid td {
+  position: relative;
+  height: 5rem;
+  padding: 0;
+  vertical-align: top;
+  /* The slot in the steel. */
+  background: linear-gradient(var(--steel-deep) 0 0.35rem, transparent 0) no-repeat;
+}
+.grid thead td {
+  background: none;
+  height: auto;
+}
+.grid tr[data-break] > * {
+  border-top: 0.55rem solid var(--steel);
+  box-shadow: 0 -0.75rem 0 -0.6rem var(--frame);
+}
+.grid .over {
+  background: none;
+}
+.card {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  filter: drop-shadow(0 1px 1px rgb(24 33 31 / 0.35));
+}
+button.card {
+  cursor: pointer;
+}
+/* A T-card: a wide head that rests on the slot, and a narrower body below it. */
+.card strong {
+  display: block;
+  padding: 0.2rem 0.5rem 0.15rem;
+  background: var(--card);
+  border-radius: 0.15rem;
+  font: 800 1.12rem / 1.2 var(--narrow);
+  overflow-wrap: anywhere;
+}
+.body {
+  display: grid;
+  min-height: 2.9rem;
+  margin: 0 0.4rem;
+  padding: 0.15rem 0.4rem 0.3rem;
+  background: color-mix(in srgb, var(--card) 45%, var(--paper));
+  border-radius: 0 0 0.15rem 0.15rem;
+  font: 550 0.95rem / 1.2 var(--narrow);
+}
+.body i {
+  font-style: normal;
+  font-weight: 750;
+}
+.body b {
+  justify-self: start;
+  padding: 0 0.3rem;
+  background: var(--magnet);
+  color: #fff;
+}
+button.card:hover strong {
+  text-decoration: underline;
+}
+.card[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.place {
+  width: 100%;
+  min-height: 5rem;
+  border: 2px dashed var(--good);
+  border-radius: 0.15rem;
+  background: var(--good-pale);
+  color: var(--good);
+  font: 750 1.05rem / 1.2 var(--narrow);
+  cursor: pointer;
+}
+.place:hover {
+  border-style: solid;
+}
+.place[data-swap] {
+  min-height: 2.6rem;
+  margin-top: 0.2rem;
+  border-color: var(--swap);
+  background: var(--swap-pale);
+  color: var(--swap);
+}
+.no,
+.away {
+  display: block;
+  padding: 0.6rem 0.3rem 0;
+  font: 500 0.92rem / 1.2 var(--narrow);
+  color: #36413f;
+}
+.all {
+  border-spacing: 2px;
+  font: 700 0.86rem / 1 var(--narrow);
+}
+.all th {
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+  font: 750 1.05rem / 1.2 var(--narrow);
+}
+.all tbody th {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  padding: 0;
+  background: var(--steel);
+}
+.all th button {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.all td {
+  min-width: 1.7rem;
+  height: 2rem;
+  padding: 0 0.12rem;
+  text-align: center;
+  background: var(--steel-deep);
+}
+.all thead td {
+  background: none;
+}
+.all td[data-first] {
+  box-shadow: -3px 0 0 var(--frame);
+}
+.tray {
+  display: grid;
+  gap: 0.7rem;
+}
+.tray > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.7rem;
+}
+@media print {
+  .frame {
+    border: 0;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  /* A day of any length has to fit on one sheet. */
+  .grid {
+    --high: min(17mm, 155mm / var(--rows) - 1mm);
+    min-width: 0;
+    border-spacing: 1mm;
+  }
+  .grid th {
+    font-size: 11pt;
+  }
+  .grid td,
+  .card {
+    height: var(--high);
+    min-height: 0;
+    font-size: 9pt;
+  }
+  .grid thead td {
+    height: auto;
+  }
+  .grid tr[data-break] > * {
+    border-top-width: 2mm;
+    border-color: #fff;
+    box-shadow: none;
+  }
+  .card {
+    filter: none;
+  }
+  .card strong {
+    padding: 0.3mm 1mm;
+    font-size: 10pt;
+    line-height: 1.1;
+  }
+  .body {
+    display: block;
+    min-height: calc(var(--high) - 5mm);
+    margin: 0;
+    padding: 0.3mm 1mm;
+    font-size: 8.5pt;
+    line-height: 1.1;
+  }
+  .body span:not(:last-child)::after {
+    content: ", ";
+  }
+  .body i {
+    display: none;
+  }
+}
