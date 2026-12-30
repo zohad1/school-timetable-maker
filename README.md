@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/zohad1/school-timetable-maker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/school-timetable-maker/actions/workflows/ci.yml)
 
+**Try it: [school-timetable-maker-red.vercel.app](https://school-timetable-maker-red.vercel.app)**
+
 **A week for the whole school, in seconds.** Paste the list of who teaches what. You get a timetable for each class and each teacher, without a clash. Then change it by hand, print it, and find out who covers when somebody is ill.
 
 ![The board of one class, with a card in the hand](docs/images/board.webp)
